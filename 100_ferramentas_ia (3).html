@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Ferramentas de IA - Guia Completo 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --title: 'Plus Jakarta Sans', sans-serif;
+    --body: 'DM Sans', sans-serif;
+    --accent: #FF4D1C;
+    --accent2: #0057FF;
+    --dark: #0A0A0A;
+    --surface: #141414;
+    --border: rgba(255,255,255,0.08);
+    --muted: rgba(255,255,255,0.55);
+    --white: #FFFFFF;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--body);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 3rem 2rem 2rem;
+    border-bottom: 0.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,77,28,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,77,28,0.12);
+    border: 0.5px solid rgba(255,77,28,0.35);
+    color: #FF9977;
+    font-size: 11px;
+    font-family: var(--title);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+  .dot-pulse {
+    width: 6px; height: 6px;
+    background: #FF4D1C;
+    border-radius: 50%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: var(--title);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    color: #FFFFFF;
+  }
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .hero-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--title);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* NAV */
+  .chapter-nav {
+    padding: 0 2rem;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chapter-nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 0.9rem 1.1rem;
+    font-size: 12px;
+    font-family: var(--title);
+    font-weight: 700;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none; border-left: none; border-right: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav-tab:hover { color: #FFFFFF; }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* CONTENT */
+  .content { padding: 2rem; }
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+
+  /* INTRO CARDS */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .intro-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .intro-card.c1::after { background: #FF4D1C; }
+  .intro-card.c2::after { background: #0057FF; }
+  .intro-card.c3::after { background: #00C77A; }
+  .intro-card.c4::after { background: #A855F7; }
+  .intro-card h3 {
+    font-family: var(--title);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #FFFFFF;
+  }
+  .intro-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  /* CHAPTER HEADER */
+  .ch-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .ch-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ch-header h2 {
+    font-family: var(--title);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+  .ch-header p {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: var(--title);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  /* TOOL CARDS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .tool-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .tool-card:hover {
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+  }
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .tool-num {
+    font-family: var(--title);
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    min-width: 22px;
+  }
+  .tool-name {
+    font-family: var(--title);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .tool-tag {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 100px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-left: auto;
+    white-space: nowrap;
+    font-family: var(--title);
+  }
+  .tool-desc {
+    font-size: 0.79rem;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.55;
+    margin-bottom: 0.65rem;
+  }
+  .tool-use {
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.78);
+    border-top: 0.5px solid var(--border);
+    padding-top: 0.55rem;
+    line-height: 1.5;
+  }
+  .tool-use strong {
+    color: #FFFFFF;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--title);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* TAG COLORS */
+  .tag-free { background: rgba(0,199,122,0.12); color: #33E89A; }
+  .tag-pago { background: rgba(255,77,28,0.12); color: #FF8866; }
+  .tag-freemium { background: rgba(0,87,255,0.12); color: #7AABFF; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: rgba(255,77,28,0.06);
+    border: 0.5px solid rgba(255,77,28,0.2);
+    border-left: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-top: 1.5rem;
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.82);
+  }
+  .tip-box strong {
+    color: #FF9977;
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--title);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+
+  /* ROADMAP */
+  .roadmap { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+  .rm-step { display: flex; gap: 1rem; align-items: flex-start; }
+  .rm-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--title);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .rm-content h4 {
+    font-family: var(--title);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #FFFFFF;
+  }
+  .rm-content p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.55;
+  }
+
+  /* FOOTER NAV */
+  .footer-nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .fn-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.7rem 1rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-family: var(--title);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-align: left;
+  }
+  .fn-btn:hover { border-color: rgba(255,255,255,0.25); }
+  .fn-btn span {
+    display: block;
+    font-family: var(--body);
+    font-weight: 300;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+  .fn-btn.next { background: rgba(255,77,28,0.08); border-color: rgba(255,77,28,0.2); }
+  .fn-btn.next:hover { border-color: rgba(255,77,28,0.5); }
+
+  /* NICHO GRID */
+  .nicho-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .nicho-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .nicho-card .em { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .nicho-card p {
+    font-family: var(--title);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 0.25rem;
+  }
+  .nicho-card small {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* PHASE HEADER */
+  .phase-header {
+    background: rgba(255,77,28,0.07);
+    border: 0.5px solid rgba(255,77,28,0.15);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .phase-header span {
+    font-family: var(--title);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #FF9977;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge-top">
+    <div class="dot-pulse"></div>
+    Guia Completo 2026
+  </div>
+  <h1>100 Ferramentas de IA<br><span>para o seu trabalho</span></h1>
+  <p class="hero-sub">Domine as melhores ferramentas de inteligência artificial por nicho e torne-se um profissional indispensável no mercado.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">100</span><span class="stat-label">Ferramentas</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Nichos</span></div>
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Capítulos</span></div>
+  </div>
+</div>
+
+<div class="chapter-nav">
+  <button class="nav-tab active" onclick="showChapter('intro')">Introdução</button>
+  <button class="nav-tab" onclick="showChapter('ch1')">Produtividade</button>
+  <button class="nav-tab" onclick="showChapter('ch2')">Marketing</button>
+  <button class="nav-tab" onclick="showChapter('ch3')">Design</button>
+  <button class="nav-tab" onclick="showChapter('ch4')">Dev</button>
+  <button class="nav-tab" onclick="showChapter('ch5')">Conteúdo</button>
+  <button class="nav-tab" onclick="showChapter('ch6')">Negócios</button>
+  <button class="nav-tab" onclick="showChapter('ch7')">Educação</button>
+  <button class="nav-tab" onclick="showChapter('ch8')">Roadmap</button>
+</div>
+
+<div class="content">
+
+<!-- INTRO -->
+<div class="chapter active" id="intro">
+  <div class="intro-grid">
+    <div class="intro-card c1">
+      <h3>Por que dominar IA agora?</h3>
+      <p>O profissional que usa IA bem não é substituído por IA. Ele substitui quem não usa. Em 2026, a IA deixou de ser diferencial e virou requisito básico em qualquer área.</p>
+    </div>
+    <div class="intro-card c2">
+      <h3>Como usar este guia</h3>
+      <p>Cada capítulo é um nicho. Cada ferramenta tem descrição clara e aplicação prática com exemplos reais. Navegue pelos capítulos no topo e explore por área de atuação.</p>
+    </div>
+    <div class="intro-card c3">
+      <h3>Grátis vs Pago</h3>
+      <p>Cada ferramenta tem uma tag indicando se é Grátis, Freemium ou Paga. Comece pelas gratuitas e freemium para ganhar confiança antes de investir em planos pagos.</p>
+    </div>
+    <div class="intro-card c4">
+      <h3>Aplicação no dia a dia</h3>
+      <p>Cada ferramenta vem com um exemplo concreto de uso cotidiano. A ideia é simples: leia, teste no mesmo dia, e veja o resultado na sua rotina de trabalho.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Os 10 nichos cobertos neste guia</div>
+  <div class="nicho-grid">
+    <div class="nicho-card"><div class="em">⚡</div><p>Produtividade</p><small>Automação, gestão e organização com IA</small></div>
+    <div class="nicho-card"><div class="em">📣</div><p>Marketing</p><small>SEO, anúncios, email e análise</small></div>
+    <div class="nicho-card"><div class="em">🎨</div><p>Design</p><small>Visual, imagens, vídeo e marca</small></div>
+    <div class="nicho-card"><div class="em">💻</div><p>Dev e Tech</p><small>Código, APIs e automação técnica</small></div>
+    <div class="nicho-card"><div class="em">✍️</div><p>Criação de Conteúdo</p><small>Textos, roteiros e mídia</small></div>
+    <div class="nicho-card"><div class="em">💼</div><p>Negócios e RH</p><small>Finanças, vendas e gestão</small></div>
+    <div class="nicho-card"><div class="em">📚</div><p>Educação e Dados</p><small>Pesquisa, cursos e BI</small></div>
+    <div class="nicho-card"><div class="em">🎙️</div><p>Áudio e Voz</p><small>Transcrição e síntese de voz</small></div>
+    <div class="nicho-card"><div class="em">🤖</div><p>IA Geral</p><small>Modelos, agentes e assistentes</small></div>
+    <div class="nicho-card"><div class="em">🗺️</div><p>Roadmap 90d</p><small>Plano de ação profissional</small></div>
+  </div>
+
+  <div class="footer-nav">
+    <button class="fn-btn next" onclick="showChapter('ch1')">Capítulo 1 — Produtividade<span>10 ferramentas essenciais</span></button>
+  </div>
+</div>
+
+<!-- CAP 1 PRODUTIVIDADE -->
+<div class="chapter" id="ch1">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(255,77,28,0.12)">⚡</div>
+    <div><h2>Capítulo 1 — Produtividade e Automação</h2><p>Ferramentas que eliminam tarefas repetitivas e multiplicam sua capacidade de entrega diária</p></div>
+  </div>
+
+  <div class="section-label">Seção 1.1 — Assistentes Inteligentes</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">01</span><span class="tool-name">Claude</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA da Anthropic reconhecida por raciocínio profundo, capacidade de analisar documentos longos e redação profissional em português. Suporta arquivos PDF, planilhas e imagens diretamente no chat.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cole um contrato de 30 páginas e peça "Identifique as cláusulas de risco e resuma os pontos de atenção." Para gestores, peça "Reescreva este feedback negativo de forma construtiva." Para estudantes, cole um capítulo e peça um mapa mental. Para preparar reuniões difíceis, descreva o cenário e peça contra-argumentos que o outro lado provavelmente vai usar. A capacidade de manter contexto longo torna o Claude ideal para projetos que exigem consistência ao longo de várias iterações.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">02</span><span class="tool-name">ChatGPT</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">O assistente mais popular do mundo, com GPT-4o. Suporta voz, visão, geração de código e uma biblioteca enorme de GPTs especializados prontos para usar.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Tire foto de uma planilha impressa e peça para o app mobile transcrever e calcular os totais. Use a função de voz enquanto dirige para processar ideias e receber texto organizado ao chegar. Acesse os GPTs da loja: existe um GPT para análise de currículo, outro para revisão de código, outro para criar planilhas. Experimente o Canvas para editar documentos colaborativamente com a IA em tempo real, vendo as sugestões sendo aplicadas enquanto você decide aceitar ou recusar cada uma.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">03</span><span class="tool-name">Gemini Advanced</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA do Google com integração nativa ao Workspace. Funciona dentro do Gmail, Google Docs, Drive, Sheets e Meet sem precisar instalar nada extra.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>No Gmail, selecione 20 emails não lidos e peça "Resuma os assuntos pendentes e indique quais precisam de resposta urgente." No Google Sheets, selecione uma coluna com dados brutos e peça "Classifique esses dados por categoria." No Meet, ative notas automáticas e receba ao final um resumo com decisões e próximos passos. No Drive, pergunte "Onde estão os contratos de fornecedores de 2025?" e o Gemini localiza os arquivos entre centenas de documentos.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">04</span><span class="tool-name">Microsoft Copilot</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA integrada ao Office 365 que funciona dentro do Word, Excel, PowerPoint e Teams. Quem já usa a suite Microsoft tem acesso sem precisar de nova ferramenta.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>No PowerPoint, escreva "Crie uma apresentação de 10 slides sobre os resultados do trimestre com base neste relatório Word" e ele monta o deck completo. No Excel, selecione uma tabela bagunçada e peça "Identifique anomalias nestes dados de vendas." No Teams, peça um resumo de uma reunião que você perdeu, com as decisões tomadas e as tarefas atribuídas a cada pessoa. No Word, use o Copilot Coach para melhorar o tom de um documento antes de enviar para a diretoria.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 1.2 — Automação de Fluxo de Trabalho</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">05</span><span class="tool-name">Zapier AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Conecta mais de 6.000 aplicativos e permite criar automações complexas descrevendo o que você quer em linguagem natural. Não precisa de código.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Crie um fluxo: quando alguém preencher o formulário do site, o Zapier cadastra o lead no HubSpot, envia um email de boas-vindas pelo Gmail e cria uma tarefa no Notion. Para e-commerce: quando uma venda é aprovada no Shopify, atualiza o estoque, notifica o time de logística no Slack e envia a nota fiscal por email. Para RH: quando um candidato avança de etapa no ATS, o recrutador recebe um aviso no celular com o histórico completo em anexo. Configure uma vez e economize horas toda semana indefinidamente.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">06</span><span class="tool-name">Make</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de automação visual com lógica avançada, loops e condicionais. Mais poderoso que o Zapier para fluxos complexos, com plano gratuito generoso.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Automatize a publicação: um novo vídeo no YouTube dispara o Make, que transcreve o áudio, gera uma legenda para LinkedIn, publica no Instagram e Twitter, e adiciona o link em uma planilha de controle. Para agências: leia emails de clientes, classifique o tipo de solicitação com IA e distribua automaticamente para o responsável certo. O Make permite criar ramificações condicionais: valores abaixo de R$500 são aprovados automaticamente, acima disso vão para aprovação manual por email com um clique.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">07</span><span class="tool-name">Notion AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA incorporada ao Notion que resume páginas, gera conteúdo, cria tabelas e responde perguntas sobre tudo que está no seu workspace.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cole anotações brutas de reunião e clique em "Resumir." Em 10 segundos você tem a ata organizada em tópicos, decisões e próximas ações. Use o "Ask AI" para pesquisar decisões antigas: "Qual foi a decisão sobre o fornecedor X em novembro?" Para PMs, use o AI para gerar o rascunho de um PRD a partir de bullet points de descoberta. O Notion AI também preenche campos de banco de dados automaticamente com base no conteúdo das páginas, eliminando trabalho manual de tagueamento.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">08</span><span class="tool-name">Reclaim AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gerenciador de agenda inteligente que protege automaticamente blocos de foco, reorganiza tarefas quando surgem imprevistos e sugere os melhores horários para reuniões.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Conecte ao Google Calendar e cadastre tarefas com prazo e duração estimada. O Reclaim encontra as melhores janelas e bloqueia automaticamente, movendo quando surgem conflitos de reunião. Configure um bloco de "deep work" diário das 9h às 11h que ninguém consegue sobrescrever. Para times, use o "Smart Meetings" para agendar reuniões no melhor horário para todos os participantes sem a sequência de emails de negociação. Usuários relatam recuperar em média 2 horas por semana de tempo focado.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 1.3 — Reuniões e Comunicação</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">09</span><span class="tool-name">Otter.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Transcreve reuniões em tempo real com identificação de quem está falando, gera resumo automático e destaca os itens de ação ao final de cada conversa.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Ative o Otter antes de iniciar qualquer reunião. Ao final, ele entrega transcrição completa, resumo e lista de tarefas identificadas automaticamente. Use o "Ask Otter" para pesquisar em reuniões antigas: "Em qual reunião discutimos o orçamento do projeto Y?" Conecte ao Google Calendar para o Otter entrar automaticamente em todas as reuniões sem ativar manualmente. Para jornalistas, o Otter transcreve entrevistas gravadas em minutos, economizando horas de transcrição manual.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">10</span><span class="tool-name">Fireflies.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Assistente de reuniões que entra como participante, transcreve tudo, analisa sentimento da conversa e gera resumos por tópicos com nível de confiança de cada decisão.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Em reuniões de vendas, o Fireflies registra cada objeção e o momento exato em que surgiu. Após a call, veja a análise de sentimento, as perguntas do cliente e os compromisos assumidos por cada lado. Use os "Smart Filters" para filtrar todas as reuniões da semana e encontrar apenas os momentos em que alguém disse "preciso pensar" ou "qual o prazo?" Integrado ao HubSpot, alimenta o CRM automaticamente com as notas de cada reunião sem o vendedor digitar nada.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada para começar</strong>Escolha Claude ou ChatGPT como assistente principal e use por 30 dias sem parar. Depois adicione o Notion AI para organizar tudo que você aprende. Por último, conecte o Zapier para eliminar as tarefas mais repetitivas. Essa progressão simples já representa uma mudança enorme na produtividade.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('intro')">Voltar à Introdução<span>Visão geral do guia</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch2')">Capítulo 2 — Marketing<span>12 ferramentas de growth</span></button>
+  </div>
+</div>
+
+<!-- CAP 2 MARKETING -->
+<div class="chapter" id="ch2">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(0,87,255,0.12)">📣</div>
+    <div><h2>Capítulo 2 — Marketing e Growth</h2><p>IA para escalar audiência, converter mais e automatizar sua presença digital do zero</p></div>
+  </div>
+
+  <div class="section-label">Seção 2.1 — SEO e Conteúdo Orgânico</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">11</span><span class="tool-name">Surfer SEO</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Analisa os 10 primeiros resultados do Google para qualquer palavra-chave e gera um briefing completo com estrutura, tópicos obrigatórios e densidade ideal de termos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Antes de escrever qualquer artigo, insira a palavra-chave alvo no Surfer e clique em "Content Editor." Ele mostra exatamente quais subtítulos usar, quantas palavras escrever e quais termos semânticos incluir. O score de SEO atualiza em tempo real enquanto você escreve, como um termômetro de otimização. Use o "Audit" em páginas que você já publicou para ver o que está faltando para subir no ranking. O "Keyword Research" identifica clusters de palavras relacionadas que podem virar uma série de artigos interligados, construindo autoridade topical no Google.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">12</span><span class="tool-name">Semrush AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Suite completa de marketing digital com IA. Pesquisa de palavras-chave, auditoria técnica do site, análise de backlinks e monitoramento de concorrentes em uma plataforma.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Coloque o domínio de um concorrente no Semrush e veja quais palavras geram mais tráfego. Filtre pelas posições 4 a 10, que são as mais fáceis de ultrapassar. Use o "Topic Research" para descobrir quais perguntas seu público faz no Google e crie conteúdo que responde exatamente isso. Para e-commerce, o "Product Listing Ads" mostra quais produtos os concorrentes estão promovendo com mais investimento, revelando onde o mercado está apostando e onde você pode entrar com vantagem.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">13</span><span class="tool-name">Jasper</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Plataforma de copywriting com IA que aprende a voz e o estilo da sua marca. Gera campanhas completas: anúncio, email, post de blog e social media todos no mesmo tom.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cadastre o Brand Voice com 3 a 5 textos que você já aprovou. Depois peça "Escreva um email de lançamento para gestores de RH." O Jasper replica seu tom em vez de soar como uma IA genérica. Para agências, crie um Brand Voice separado para cada cliente. Use os "Workflows" prontos para criar uma campanha completa de lançamento: anúncio, landing page, sequência de email e posts de redes sociais em menos de uma hora, todos no mesmo tom e com mensagens coerentes.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">14</span><span class="tool-name">Copy.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gerador de copy com workflows visuais prontos para anúncios, emails de vendas, landing pages e sequências de nutrição. Plano gratuito já é bastante funcional.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Use o workflow "Teste A/B de anúncios": insira o produto e o público, e o Copy.ai gera 10 variações de headline em abordagens diferentes: emocional, racional, urgência, curiosidade. Leve todas para o Meta Ads e deixe a plataforma encontrar o vencedor. Para emails de vendas, use o framework PAS (Problema, Agitação, Solução) e insira apenas os dados do produto. Em 2 minutos você tem 5 versões de email para testar com sua lista. O plano gratuito é suficiente para pequenos negócios produzirem copy de qualidade sem contratar redator.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 2.2 — Redes Sociais e Engajamento</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">15</span><span class="tool-name">Predis.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Cria posts completos para redes sociais com imagem gerada por IA, legenda otimizada e hashtags sugeridas. Funciona a partir de um tema ou de um link de produto.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cole a URL do seu produto e peça 30 posts para o mês. O Predis cria imagem, legenda e hashtag para cada um em diferentes formatos: carrossel, imagem única e vídeo animado. Use o recurso de análise de concorrentes para ver quais posts do seu segmento geraram mais engajamento e replicar a estrutura com o seu conteúdo. Para lojistas, conecte o catálogo do e-commerce e o Predis gera posts de produto automaticamente para cada item, com foco em benefícios e gatilhos de compra.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">16</span><span class="tool-name">Lately AI</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">IA que aprende o que funciona no seu perfil e transforma conteúdo longo em dezenas de posts curtos otimizados para cada rede social.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba a gravação de um webinar de 1 hora. O Lately identifica automaticamente os trechos mais relevantes com base no que historicamente gera mais engajamento no seu perfil específico e entrega 20 a 30 posts prontos. Cada post é adaptado para o formato ideal de cada rede: mais longo e técnico para LinkedIn, curto e direto para Twitter. Quanto mais conteúdo você der ao Lately para analisar, mais preciso ele fica em prever o que funciona para a sua audiência.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">17</span><span class="tool-name">Vista Social</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de agendamento com IA que analisa o histórico de engajamento e indica o melhor dia e horário para publicar em cada canal.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Conecte os perfis sociais, suba o conteúdo do mês e ative o "Smart Schedule." O Vista distribui as publicações nos horários de maior audiência de cada rede sem configuração manual. Use a inbox unificada para responder comentários e mensagens de todas as redes em um único lugar. O "Content Recycling" republica automaticamente seus posts de melhor desempenho para novos seguidores que ainda não os viram, maximizando o alcance do conteúdo que já funcionou.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">18</span><span class="tool-name">Taplio</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Ferramenta focada exclusivamente em LinkedIn. Analisa posts virais do seu nicho, sugere ideias e ajuda a escrever conteúdo que gera alcance orgânico real.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Configure o Taplio com sua área de especialidade. Toda semana ele mostra os 5 posts mais virais do nicho com análise de por que funcionaram: estrutura, gancho, formato. Use o criador de carrossel com IA para transformar um artigo longo em 10 slides visuais. O recurso de "CRM do LinkedIn" acompanha com quem você interagiu recentemente e quem ainda não respondeu, ajudando a construir relacionamentos de forma sistemática sem ser invasivo.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 2.3 — Email Marketing e CRM</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">19</span><span class="tool-name">Klaviyo AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de email e SMS marketing com IA preditiva para e-commerce. Prevê a probabilidade de compra de cada contato e sugere o momento ideal de envio.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Ative o segmento "High Purchase Probability" e envie uma campanha exclusiva: essa lista converte em média 3 vezes mais que um disparo geral. Use a IA para gerar variações de subject line e o Klaviyo testa automaticamente qual versão tem mais abertura antes de enviar para toda a base. Configure fluxos de abandono de carrinho com 3 etapas: 1 hora, 24 horas com benefício adicional, e 72 horas com urgência. Cada email é personalizado com o nome do produto específico que o cliente deixou para trás.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">20</span><span class="tool-name">Seventh Sense</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">IA que analisa o comportamento de cada contato e define o horário exato em que aquela pessoa específica tende a abrir emails. Integra com HubSpot e Marketo.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Em vez de enviar para todos às 10h de terça, o Seventh Sense despacha para cada contato individualmente no horário em que ele historicamente abre emails. O João recebe às 7h30 porque abre emails no café da manhã. A Maria recebe às 22h porque verifica à noite. Empresas que implementam o Seventh Sense relatam aumento de 20 a 40% na taxa de abertura sem mudar uma linha do conteúdo, simplesmente pelo timing personalizado para cada pessoa.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">21</span><span class="tool-name">Smartlead</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de cold email com IA que personaliza cada mensagem com base em dados da empresa do destinatário e mantém alta entregabilidade mesmo em grandes volumes.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Importe 500 prospects B2B. O Smartlead pesquisa o site de cada empresa, identifica informações relevantes como um lançamento recente, e personaliza o primeiro parágrafo com esse dado específico. O resultado é um email que parece escrito manualmente. Configure 4 touchpoints em 2 semanas alternando entre email direto, email com case de sucesso e email com pergunta aberta. A taxa de resposta de cold emails personalizados com IA é 3 a 5 vezes maior que emails genéricos.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">22</span><span class="tool-name">HubSpot AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">CRM completo com IA integrada que pontua leads automaticamente, sugere próximos passos para cada negociação e gera relatórios de pipeline com linguagem natural.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Ative o Lead Scoring por IA e o HubSpot classifica automaticamente os leads mais prontos para compra com base no comportamento: páginas visitadas, emails abertos, formulários preenchidos. Concentre o time nos leads com score acima de 70. Use o "AI Email Writer" dentro do CRM para gerar rascunhos de follow-up contextualizados com o histórico de cada contato. O assistente de previsão de vendas analisa o pipeline atual e estima quanto você vai fechar no mês, ajudando o gestor a identificar gaps antes que seja tarde.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada para marketing digital</strong>Para quem está começando: Copy.ai gratuito para criar textos, Predis.ai gratuito para posts visuais e HubSpot gratuito para CRM. Esse trio funciona bem para negócios de até 500 contatos. Quando a base crescer, migre para Jasper mais Klaviyo para escalar com qualidade.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch1')">Voltar a Produtividade<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch3')">Capítulo 3 — Design<span>12 ferramentas visuais</span></button>
+  </div>
+</div>
+
+<!-- CAP 3 DESIGN -->
+<div class="chapter" id="ch3">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(168,85,247,0.12)">🎨</div>
+    <div><h2>Capítulo 3 — Design e Criação Visual</h2><p>Crie imagens, vídeos e materiais profissionais mesmo sem nenhuma experiência em design</p></div>
+  </div>
+
+  <div class="section-label">Seção 3.1 — Geração de Imagens com IA</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">23</span><span class="tool-name">Midjourney</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">O gerador de imagens artísticas mais sofisticado disponível. Produz resultados com qualidade de ilustrador profissional a partir de descrições textuais detalhadas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para uma campanha, descreva: "Foto de skincare premium sobre mármore branco, luz natural lateral, fundo desfocado, estilo editorial de revista de luxo." Em 60 segundos você tem 4 variações sem fotógrafo ou estúdio. Use "--style raw" para resultados mais fotorrealistas e "--stylize" para controlar o quanto o Midjourney aplica seu estilo artístico próprio. Para identidade visual de marca, gere dezenas de variações de um conceito e use "--seed" para manter consistência visual entre as imagens do mesmo projeto.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">24</span><span class="tool-name">DALL-E 3</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gerador de imagens da OpenAI integrado ao ChatGPT Plus. Destaca-se na criação de imagens com texto incorporado e na precisão de detalhes específicos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Peça diretamente no ChatGPT: "Crie uma thumbnail para YouTube sobre finanças pessoais, com o texto 'Como economizar R$1.000 por mês' em destaque, fundo azul escuro, estilo moderno." O DALL-E 3 renderiza o texto corretamente, algo que muitos geradores ainda erram. Use para criar infográficos simples, ícones personalizados para apresentações e mockups conceituais de produto. Por estar dentro do ChatGPT, você pede ajustes conversando: "Deixe o texto maior e mude o fundo para escuro."</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">25</span><span class="tool-name">Adobe Firefly</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA generativa da Adobe integrada ao Photoshop e Illustrator. Todas as imagens são treinadas em conteúdo licenciado, garantindo uso comercial sem riscos legais.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Abra uma foto de produto no Photoshop, selecione o fundo com um clique e use "Generative Fill" para pedir "ambiente de café moderno ao pôr do sol." O fundo é substituído de forma realista com a iluminação do produto adaptada ao novo cenário. Use o "Generative Expand" para ampliar o canvas de uma foto apertada: a IA imagina e renderiza o que existiria fora dos limites originais. No Illustrator, o "Generative Recolor" aplica variações de paleta de cor em um vetor inteiro com um clique.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">26</span><span class="tool-name">Leonardo.AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma especializada em consistency de personagens e assets para produtos digitais. Permite treinar modelos personalizados com seu estilo de marca.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Crie um personagem mascote e use o "Image to Image" para gerá-lo em centenas de poses, sempre com aparência consistente. Para criadores, treine um modelo com 20 fotos suas e gere imagens autorais em estilos diferentes mantendo sua aparência. O "Canvas Editor" permite criar composições complexas combinando elementos de IA com uploads seus. O recurso "Motion" anima imagens estáticas em vídeos de 4 segundos, perfeito para stories e anúncios que se destacam no feed.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 3.2 — Design Assistido por IA</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">27</span><span class="tool-name">Canva AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Suite de design com Magic Studio integrado. Gera apresentações completas, remove fundos, anima elementos, redimensiona para qualquer formato e sugere layouts automaticamente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Clique em "Magic Design", descreva o projeto e o Canva sugere 8 layouts prontos com conteúdo já inserido. Uma apresentação de 15 slides fica pronta em menos de 20 minutos. Use o "Magic Resize" para transformar um post de Instagram em banner para LinkedIn, stories e email com um clique. O "Background Remover" funciona em qualquer foto com um clique. O "Magic Write" gera legendas, títulos e descrições diretamente dentro do design enquanto você trabalha, sem alternar entre ferramentas.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">28</span><span class="tool-name">Looka</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Plataforma de identidade visual completa com IA. Cria logo, paleta de cores, tipografia, cartão de visita e materiais de marca de forma integrada e consistente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Responda 5 perguntas sobre o negócio, escolha estilos visuais que você gosta e em 2 minutos o Looka entrega 50 opções de logo. Ao escolher um, todo o kit de marca é gerado: versões em diferentes cores, favicon, mockup em camiseta, cartão de visita e papelaria. O custo é uma fração do que um designer cobraria pelo mesmo pacote. Para empreendedores validando uma ideia, o Looka permite lançar com identidade profissional antes de saber se o negócio vai escalar, sem comprometer orçamento.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">29</span><span class="tool-name">Framer AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Editor de sites que gera páginas web completas e responsivas a partir de uma descrição textual. Código limpo, animações modernas e hospedagem incluída.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Escreva: "Landing page para consultoria de RH focada em PMEs, tons de azul e branco, seções de benefícios, depoimentos e formulário de contato." O Framer gera o site completo em 30 segundos com animações de scroll e layout responsivo. Edite textos, cores e imagens diretamente no visual sem tocar em código. Para agências, crie protótipos de sites de clientes em horas em vez de semanas, apresente para aprovação e refine antes de partir para o desenvolvimento final. A hospedagem está incluída com subdomínio gratuito ou domínio customizado.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">30</span><span class="tool-name">Uizard</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Transforma esboços feitos à mão ou descrições textuais em protótipos de interface clicáveis. Ideal para validar ideias de apps antes de contratar desenvolvimento.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Tire foto de um rascunho no papel com as telas do app. O Uizard converte automaticamente em um protótipo navegável com aparência profissional. Use o "Autodesigner" para descrever um app em texto e receber um fluxo de telas completo. Para PMs, o recurso de colaboração permite que o time inteiro faça anotações diretamente no protótipo, acelerando o ciclo de feedback. Exporte as especificações de design para o time de desenvolvimento com medidas, cores e componentes documentados automaticamente.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 3.3 — Vídeo e Animação com IA</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">31</span><span class="tool-name">RunwayML</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de criação e edição de vídeo com IA. O Gen-3 Alpha gera cenas cinematográficas a partir de texto ou imagens estáticas com qualidade impressionante.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Faça uma foto simples do produto com o celular. Suba ao Runway e peça "Anime este produto flutuando suavemente com partículas douradas ao redor, fundo escuro elegante." Em poucos minutos você tem um vídeo de 4 segundos para reels e stories. Use o "Remove Background" para remover o fundo de vídeos como um chroma key sem precisar de estúdio. O "Motion Brush" permite selecionar uma área específica e definir exatamente como ela deve se mover, criando efeitos cinematográficos que antes exigiriam um editor profissional.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">32</span><span class="tool-name">Kling AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gerador de vídeo de alta qualidade com suporte a cenas mais longas e movimentos de câmera mais complexos. Ótima alternativa ao Runway com plano gratuito diário.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Descreva uma cena impossível de filmar: "Pessoa caminhando em uma cidade futurista ao amanhecer, neon refletindo no asfalto molhado, câmera seguindo o personagem com movimento suave." Use como abertura de apresentação corporativa ou intro de canal no YouTube. O Kling suporta vídeos de até 2 minutos, muito mais que a maioria dos concorrentes. Use o "Image to Video" para animar fotos de catálogo de e-commerce, transformando imagens estáticas em vídeos dinâmicos sem nova sessão fotográfica.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">33</span><span class="tool-name">Captions</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">App de edição de vídeo com IA que adiciona legendas animadas automaticamente, corrige o olhar para a câmera e remove vícios de linguagem com um clique.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Grave um vídeo falando para a câmera do celular, mesmo sem teleprompter ou iluminação profissional. Suba ao Captions e em 3 minutos ele adiciona legendas estilizadas, corrige o eye contact para você parecer olhando direto para a câmera mesmo lendo anotações, e remove automaticamente todos os "éé" e "né" do áudio. Use os templates com palavras em destaque em cores diferentes para aumentar a retenção. O recurso "Translate" adiciona legendas em outro idioma com um clique, expandindo o alcance para audiências internacionais.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">34</span><span class="tool-name">HeyGen</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Cria vídeos com avatares digitais realistas. Você escreve o roteiro, escolhe um avatar ou cria o seu próprio, e o HeyGen gera o vídeo com apresentador falando.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para treinamentos corporativos em 3 idiomas, grave o avatar uma vez em português. O HeyGen traduz e dublica automaticamente para inglês e espanhol com sincronização labial, por uma fração do custo de regravar. Clone sua aparência com 2 minutos de vídeo e use o avatar em onboarding e tutoriais sem precisar gravar cada vez. O "Video Translate" pega qualquer vídeo seu existente e o dublica em outro idioma mantendo sua voz e aparência. Criadores de cursos usam o HeyGen para lançar em inglês e atingir o mercado global sem nova produção.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada para criadores visuais</strong>Canva AI para designs do dia a dia, Captions para edição de vídeo rápida e Leonardo.AI para imagens personalizadas. Esse trio funciona 100% no plano gratuito para começar. Adicione Midjourney quando precisar de qualidade profissional para clientes pagantes.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch2')">Voltar a Marketing<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch4')">Capítulo 4 — Dev<span>12 ferramentas técnicas</span></button>
+  </div>
+</div>
+
+<!-- CAP 4 DEV -->
+<div class="chapter" id="ch4">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(0,199,122,0.12)">💻</div>
+    <div><h2>Capítulo 4 — Desenvolvimento e Tech</h2><p>IA que escreve código, detecta bugs e acelera o desenvolvimento de produtos do zero</p></div>
+  </div>
+
+  <div class="section-label">Seção 4.1 — Assistentes de Código</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">35</span><span class="tool-name">GitHub Copilot</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">O assistente de código mais adotado no mundo, integrado ao VS Code e outros editores. Sugere linhas e funções inteiras em tempo real com base no contexto do arquivo.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Comece a digitar "calcularImpostoSobre" e o Copilot completa a lógica inteira. Ou escreva um comentário descrevendo o que a função deve fazer e ele gera o código. Use o "Copilot Chat" dentro do VS Code para perguntar "Explique o que este código faz" ou "Como otimizar esta função?" Para testes unitários, selecione uma função e peça "Gere testes cobrindo os casos extremos." Pesquisas da GitHub mostram redução média de 55% no tempo de codificação para quem usa o Copilot diariamente.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">36</span><span class="tool-name">Cursor</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Editor de código baseado no VS Code com IA que entende o projeto inteiro, não apenas o arquivo aberto. Permite fazer perguntas sobre o codebase em linguagem natural.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Abra o chat do Cursor e pergunte "Como o sistema de autenticação funciona neste projeto?" Ele lê todos os arquivos relevantes e explica o fluxo completo. Peça "Adicione validação de CPF no formulário de cadastro" e ele localiza o arquivo certo e faz a alteração. Use o modo "Composer" para tarefas que envolvem múltiplos arquivos: "Crie uma feature de exportação de relatório em PDF integrada com o sistema de permissões existente." O Cursor cria e conecta os arquivos necessários de forma coordenada, como um dev sênior que conhece o projeto inteiro.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">37</span><span class="tool-name">Claude Code</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Agente de desenvolvimento autônomo da Anthropic que roda no terminal. Lê arquivos, escreve código, executa testes e corrige erros de forma independente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>No terminal, descreva: "Crie uma API REST em Node.js para gerenciar uma lista de tarefas com endpoints de criar, listar, atualizar e deletar, usando SQLite." O Claude Code cria todos os arquivos, instala as dependências, sobe o servidor e testa os endpoints. Para debugging complexo, descreva o comportamento inesperado e o Claude analisa logs, código e arquivos de configuração em paralelo para identificar a causa raiz. Use para migrar projetos de uma framework antiga para uma nova: o Claude analisa o código existente e faz a conversão arquivo por arquivo.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">38</span><span class="tool-name">Replit AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IDE online com agente de IA que constrói aplicações completas a partir de descrições em linguagem natural. Inclui hospedagem, banco de dados e deploy automático.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Sem saber programar, descreva: "Quero um sistema de agendamento online onde clientes escolhem horário, preenchem os dados e recebem confirmação por email." O Replit Agent constrói o app completo com banco de dados e interface em menos de 10 minutos. Para desenvolvedores, use como ambiente de prototipagem rápida sem configurar ambiente local. O deploy acontece automaticamente e você compartilha o link. Ideal para hackathons, MVPs e ferramentas internas que precisam ser lançadas no mesmo dia.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 4.2 — Criação sem Código</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">39</span><span class="tool-name">Bolt.new</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Cria e publica aplicações web completas no navegador com IA. Gera código limpo em React, Vue ou HTML puro e faz deploy com um clique.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Descreva: "Crie um calculador de ROI para campanhas de marketing com campos para investimento, receita gerada e prazo, e mostre o resultado em um gráfico." Em 2 minutos o app está funcionando e compartilhável por link. Use para criar ferramentas internas rapidamente: calculadoras de precificação, formulários de coleta de dados, dashboards simples. Por gerar código real que você pode ver e editar, o Bolt é ideal para quem quer aprender a programar vendo código de qualidade sendo gerado para um projeto que faz sentido para você.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">40</span><span class="tool-name">Lovable</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Transforma descrições textuais em aplicações SaaS completas com autenticação, banco de dados e interface visual moderna. Integra com Supabase nativamente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Descreva: "Um sistema de gestão de clientes para barbearia com cadastro, histórico de cortes, agendamento e envio de lembrete por WhatsApp." O Lovable constrói o MVP completo com login, banco de dados e interface. Valide com clientes reais antes de investir em desenvolvimento profissional. Para founders não técnicos, o Lovable permite construir e iterar o produto com base no feedback dos usuários sem depender de um desenvolvedor para cada mudança, acelerando radicalmente o ciclo de validação de mercado.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">41</span><span class="tool-name">Supabase AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Banco de dados PostgreSQL em nuvem com assistente de IA que escreve queries SQL, cria tabelas e sugere índices de otimização a partir de descrições em português.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>No SQL Editor, clique em "Ask AI" e digite: "Quero listar os 10 clientes que mais compraram nos últimos 90 dias, com o total gasto e a data da última compra." Ele escreve a query completa com JOINs e agregações. Para otimizar performance, descreva o problema: "Esta query está demorando 3 segundos" e o assistente sugere os índices corretos. Use o "Schema Builder" visual para criar tabelas relacionadas arrastando e conectando, com o código SQL sendo gerado automaticamente para revisão.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">42</span><span class="tool-name">Weweb mais Xano</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Combinação poderosa de no-code: Weweb para frontend visual e Xano para backend com lógica complexa. Cobre desde o design até integrações com APIs externas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>No Weweb, construa o frontend arrastando componentes e conecte ao Xano para a lógica de negócio: autenticação, regras de acesso, cálculos, integrações com APIs de pagamento. Empresas constroem portais de clientes, marketplaces internos e sistemas de gestão que rodam por anos com manutenção mínima. A vantagem sobre outros no-code é a possibilidade de criar lógica backend sofisticada no Xano sem limites artificiais de plataforma, com performance próxima a um sistema desenvolvido do zero.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 4.3 — DevOps e Qualidade</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">43</span><span class="tool-name">Tabnine</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Autocompletar de código com foco em privacidade corporativa. Pode rodar completamente on-premise, sem enviar código para servidores externos. Ideal para empresas com dados sensíveis.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para times em bancos, hospitais ou fintechs onde o código não pode sair da empresa, o Tabnine oferece a produtividade do Copilot rodando dentro do ambiente interno. O modelo pode ser treinado no código próprio da organização, tornando as sugestões progressivamente mais alinhadas aos padrões internos, convenções de nomenclatura e arquitetura específica do time. Essa personalização resulta em sugestões mais precisas do que ferramentas genéricas que não conhecem o contexto do projeto.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">44</span><span class="tool-name">Snyk AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Detecta vulnerabilidades de segurança no código e nas dependências do projeto. A IA explica cada falha em linguagem clara e sugere a correção exata a aplicar.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Integre o Snyk ao repositório GitHub. A cada pull request, ele analisa o código novo em busca de injeções SQL, vulnerabilidades de autenticação e dependências com CVE crítica. Se encontrar algo, bloqueia o merge e mostra exatamente o que precisa ser corrigido, com link para a documentação da vulnerabilidade e exemplo de como reescrever o trecho problemático. Para startups, o Snyk elimina a necessidade de um especialista em segurança dedicado nas fases iniciais, garantindo um nível básico de segurança automaticamente em cada deploy.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">45</span><span class="tool-name">LinearB</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de métricas de engenharia com IA. Mede cycle time, lead time, frequência de deploy e taxa de incidentes, e compara com benchmarks do setor.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Conecte ao GitHub e Jira. Em uma semana o LinearB mostra onde o time perde mais tempo: code review demorado, PRs grandes demais ou gargalo em QA. Com esses dados, o gestor tem argumentos concretos para conversar sobre processo sem depender de percepções subjetivas. O LinearB compara as métricas com benchmarks de empresas similares do setor, mostrando se o cycle time de 5 dias é bom ou ruim para o contexto. Use nos relatórios mensais de engenharia para mostrar evolução ao longo do tempo com dados objetivos.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">46</span><span class="tool-name">Pieces for Devs</span><span class="tool-tag tag-free">Grátis</span></div>
+      <p class="tool-desc">IA local que captura automaticamente snippets de código do navegador e do editor, organiza por linguagem e contexto, e permite busca semântica em todo o histórico.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cada vez que você copiar um trecho de código do Stack Overflow ou de uma documentação, o Pieces salva automaticamente com o contexto da página de origem. Na próxima vez que precisar, pesquise em linguagem natural: "validar email em Python" ou "autenticação JWT em Node" e ele recupera o snippet exato usado meses atrás. Funciona offline e os dados ficam no seu computador sem passar por servidores externos. Para devs em múltiplos projetos, o Pieces funciona como uma memória técnica pessoal que cresce e melhora com o tempo.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada por perfil</strong>Para desenvolvedores experientes: Cursor mais Claude Code mais GitHub Copilot é o trio dominante em 2026. Para empreendedores e gestores que querem criar sem programar: Bolt.new para o frontend, Supabase para o banco e Framer para a landing page. Esse conjunto é suficiente para lançar um produto real.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch3')">Voltar a Design<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch5')">Capítulo 5 — Conteúdo<span>12 ferramentas para criadores</span></button>
+  </div>
+</div>
+
+<!-- CAP 5 CONTEUDO -->
+<div class="chapter" id="ch5">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(245,158,11,0.12)">✍️</div>
+    <div><h2>Capítulo 5 — Criação de Conteúdo</h2><p>Produza textos, vídeos, podcasts e mídia em escala com consistência e qualidade profissional</p></div>
+  </div>
+
+  <div class="section-label">Seção 5.1 — Escrita e Redação</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">47</span><span class="tool-name">Grammarly AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Assistente de escrita que funciona em qualquer site e aplicativo. Corrige gramática, sugere reescritas mais claras, ajusta o tom para o contexto e detecta plágio.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Instale a extensão no navegador e ela funciona automaticamente em Gmail, LinkedIn, Notion e Google Docs. Ao terminar um email para um cliente difícil, clique em "Improve It" e escolha o tom: formal, direto ou empático. O Grammarly reescreve o email inteiro no tom escolhido. Use o "Goals" para definir o público-alvo e o objetivo: "especialista em tecnologia, objetivo de convencer." A IA ajusta o vocabulário e a estrutura para aquela combinação específica, produzindo textos muito mais eficazes do que a revisão genérica.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">48</span><span class="tool-name">Wordtune</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Reescreve qualquer frase ou parágrafo preservando o significado original, mas com mais clareza, persuasão ou leveza. Apresenta múltiplas versões para escolher.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Você escreveu: "O produto tem boas funcionalidades." Selecione, peça "Persuasivo" e o Wordtune sugere: "Cada funcionalidade foi projetada para economizar horas do seu dia de trabalho." Use o modo "Shorten" em textos longos: selecione um parágrafo de 5 linhas e receba uma versão de 2 linhas com o mesmo significado. O "Spices" sugere exemplos, analogias e estatísticas para enriquecer o texto automaticamente. Para quem escreve em inglês como segunda língua, o Wordtune é especialmente valioso para sonar natural e idiomático.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">49</span><span class="tool-name">Writesonic</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de conteúdo com IA que pesquisa na web em tempo real antes de escrever. Ideal para artigos de blog com dados atuais e fontes verificadas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Peça um artigo sobre "tendências de RH em 2026" e o Writesonic pesquisa fontes atuais antes de escrever, entregando um texto com estatísticas recentes. Use o "Chatsonic" com acesso à internet para responder perguntas sobre eventos recentes, ideal para criar conteúdo de análises de mercado. O "Article Writer 6" gera artigos longos de até 3.000 palavras com estrutura completa a partir de um único título. Para agências, o recurso de "Brand Voice" garante que todos os textos soem consistentes com a identidade do cliente.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">50</span><span class="tool-name">Rytr</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gerador de conteúdo acessível com mais de 40 templates e suporte nativo ao português. Plano gratuito inclui 10.000 caracteres por mês.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Use o template "AIDA" (Atenção, Interesse, Desejo, Ação) para copy de vendas: insira o produto e o público e receba 3 variações de email em segundos. O "Blog Section" gera qualquer seção de artigo a partir de um tópico, acelerando a escrita de conteúdos longos. Use o "Magic Command" para instruções livres: "Escreva uma comparação entre X e Y em formato de tabela de prós e contras." O Rytr gera diretamente em inglês, espanhol e português mantendo a naturalidade de cada língua, sem precisar traduzir depois.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 5.2 — Vídeo e Podcast</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">51</span><span class="tool-name">Descript</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Editor de vídeo e áudio onde a edição é feita pelo texto da transcrição. Deletar uma palavra do texto remove automaticamente aquele trecho do áudio ou vídeo.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Grave um podcast de 1 hora sem se preocupar com erros. Suba ao Descript e ele transcreve em minutos. Leia o texto, selecione o trecho ruim e delete: o áudio some automaticamente. Ative "Remove Filler Words" e todos os "éé", "tipo" e "né" somem em segundos. Use o "Overdub" para corrigir palavras erradas no áudio sem regravar: escreva a palavra certa no texto e o Descript sintetiza na sua voz. Para vídeos de cursos, insira slides e gravações de tela entre os trechos da fala, criando um vídeo editado profissionalmente sem sair da plataforma.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">52</span><span class="tool-name">Opus Clip</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA que analisa vídeos longos, identifica os momentos mais relevantes e gera automaticamente clipes curtos otimizados para TikTok, Reels e YouTube Shorts.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba uma palestra de 60 minutos. O Opus Clip analisa o conteúdo e entrega 15 clipes de 30 a 90 segundos com os momentos de maior impacto, já com legenda animada e formato vertical. Um trabalho de manhã inteira de edição fica pronto em 10 minutos. Customize o "Virality Score" para priorizar clipes com ganchos fortes e momentos de revelação. Use o "AI B-Roll" para preencher os clipes com imagens de apoio geradas por IA nos momentos em que o apresentador não está na tela, tornando o vídeo mais dinâmico.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">53</span><span class="tool-name">Eleven Labs</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Síntese de voz ultra-realista em 29 idiomas com clonagem de voz a partir de 1 minuto de áudio. A qualidade é indistinguível da voz humana em muitos casos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Clone sua voz com 1 minuto de áudio. Depois, para narrar qualquer novo vídeo, basta digitar o roteiro e o Eleven Labs gera o áudio na sua voz no idioma que quiser, sem gravar nada. Para atualizar um vídeo de curso desatualizado, escreva apenas os trechos que mudaram e gere o áudio novo. Use a biblioteca de vozes prontas para criar personagens distintos em audiobooks. O "Dubbing Studio" dublica qualquer vídeo para outro idioma mantendo as características originais da voz: se o apresentador fala rápido e animado, a versão dublada também soa assim.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">54</span><span class="tool-name">Suno AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Gera músicas completas com letra, melodia, arranjo e voz a partir de um prompt de texto. Cobre desde pop até samba, funk, jazz e trilhas instrumentais.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para um vídeo institucional, descreva: "Trilha instrumental motivacional, ritmo crescente com cordas e piano, sem letra, 60 segundos, finaliza com acorde de resolução." O Suno entrega pronto para uso comercial sem pagar royalties. Para podcasters, crie uma vinheta de abertura exclusiva. Para campanhas, gere um jingle com o nome da marca e os benefícios do produto em menos de 2 minutos. O plano gratuito já permite gerar músicas de qualidade para testar antes de migrar para o pago.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 5.3 — Tradução e Localização</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">55</span><span class="tool-name">DeepL Pro</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">A tradução automática mais precisa disponível, especialmente para textos técnicos, jurídicos e de negócios. Preserva a formatação de documentos Word e PDF.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba um contrato em inglês diretamente no DeepL e receba a versão em português com a formatação original intacta, incluindo tabelas, numeração e estilos. Use o "Glossary" para definir termos específicos da sua empresa que devem ser traduzidos de forma consistente: "machine learning" sempre como "aprendizado de máquina". Para emails em inglês, o DeepL Write sugere reformulações mais naturais e idiomáticas do texto antes mesmo de traduzir, funcionando como um revisor nativo de inglês em tempo real.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">56</span><span class="tool-name">Rask AI</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Traduz e duplica vídeos para outros idiomas mantendo a voz original do apresentador. A sincronização labial é ajustada para parecer que a pessoa realmente fala o idioma.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Você tem um curso online em português com 20 aulas. Com o Rask, cada aula é traduzida e dublada em inglês e espanhol em minutos, mantendo sua voz e personalidade. Criadores relatam aumento de 3 a 5 vezes nas vendas após disponibilizar a versão em inglês. Para empresas com filiais internacionais, o Rask traduz treinamentos e vídeos institucionais sem precisar de locutores locais em cada país. Use o recurso de legendas automáticas em múltiplos idiomas para aumentar a acessibilidade do conteúdo no YouTube e LinkedIn.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">57</span><span class="tool-name">Murf.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Estúdio de voiceover com mais de 120 vozes profissionais em 20 idiomas. Controla velocidade, pitch, pausas e emoção de cada trecho de forma precisa.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para criar um curso online, escreva todos os roteiros das aulas e gere a narração completa no Murf em uma tarde. Ajuste a velocidade para 95% para soar mais natural e adicione pausas depois de pontos importantes para dar tempo de absorção ao aluno. Use vozes diferentes para criar personagens distintos em vídeos de treinamento. Para empresas que precisam de URA (atendimento automático por telefone), o Murf gera locuções profissionais prontas para integração em minutos em vez de dias com locutores humanos.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">58</span><span class="tool-name">Speechify</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Converte qualquer texto, PDF, artigo ou email em áudio com vozes naturais e velocidade ajustável. Disponível como app mobile e extensão de navegador.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Salve artigos para "ouvir depois" enquanto faz academia, dirige ou cozinha. Escute relatórios em 1.5x de velocidade no caminho para o trabalho. Para estudantes, o Speechify lê livros-texto em voz alta enquanto você acompanha o texto com os olhos, aumentando significativamente a retenção. A extensão do Chrome lê qualquer página web com um clique. Profissionais que adotam o Speechify como hábito diário relatam consumir de 3 a 4 vezes mais conteúdo técnico por semana sem precisar de mais tempo em telas.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack do criador de conteúdo profissional</strong>Claude para escrever roteiros, Eleven Labs para narrar com sua voz clonada, Opus Clip para transformar uma gravação em 20 clipes e DeepL para traduzir tudo para inglês. Com essa combinação você produz conteúdo para 3 idiomas e 4 formatos diferentes a partir de uma única sessão de trabalho.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch4')">Voltar a Dev e Tech<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch6')">Capítulo 6 — Negócios<span>Finanças, RH e Vendas</span></button>
+  </div>
+</div>
+
+<!-- CAP 6 NEGOCIOS -->
+<div class="chapter" id="ch6">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(255,77,28,0.12)">💼</div>
+    <div><h2>Capítulo 6 — Negócios, Finanças e RH</h2><p>IA para gestão empresarial, finanças, vendas e recursos humanos com precisão e escala</p></div>
+  </div>
+
+  <div class="section-label">Seção 6.1 — Finanças e Contabilidade</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">59</span><span class="tool-name">Domo</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Plataforma de BI com IA conversacional que conecta todas as fontes de dados da empresa e permite fazer perguntas em linguagem natural para receber gráficos instantâneos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>O CEO pergunta no chat: "Qual região teve maior crescimento de receita nos últimos 3 meses e quais produtos puxaram esse crescimento?" Em segundos recebe um gráfico completo sem depender do analista de dados. Configure alertas automáticos: "Me notifique quando a margem bruta cair abaixo de 40% em qualquer categoria." Para reuniões de diretoria, o Domo gera automaticamente o pacote de relatórios mensais puxando dados atualizados de todas as fontes conectadas, eliminando horas de trabalho manual de preparação.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">60</span><span class="tool-name">Fathom</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Software de análise financeira para PMEs que conecta ao QuickBooks e Xero, gera dashboards automáticos e compara o desempenho mês a mês com variações destacadas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Conecte o Fathom ao QuickBooks. Toda segunda-feira, abra o painel e veja o resumo automático: receita versus mês anterior, margens por produto e fluxo de caixa projetado para os próximos 30 dias. Use o "Scenario Planning" para simular o impacto de aumentar o preço em 10% ou contratar mais 2 pessoas: o Fathom recalcula todos os indicadores automaticamente. Para buscar investimento, o Fathom gera os relatórios financeiros no formato que investidores e bancos exigem, acelerando o processo de due diligence.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">61</span><span class="tool-name">Finmark</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Ferramenta de modelagem financeira com IA para startups. Projeta cenários de crescimento, calcula runway e gera os gráficos financeiros necessários para pitch com investidores.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Insira os dados do último trimestre e simule 3 cenários: crescimento conservador de 10%, moderado de 25% e otimista de 50%. O Finmark mostra em qual cenário o caixa acaba e quanto capital você precisa captar para chegar ao breakeven em cada situação. Para reuniões com investidores, exporte os gráficos já formatados no padrão que VCs esperam: burn rate, runway, CAC, LTV e cohort analysis. A atualização dos números é automática conforme os dados financeiros reais chegam todo mês.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">62</span><span class="tool-name">Vic.ai</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Automação de contas a pagar com IA que lê notas fiscais, extrai os dados, codifica contabilmente e submete para aprovação sem intervenção humana.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Em vez de um colaborador digitando notas fiscais manualmente, o Vic.ai lê o PDF, extrai fornecedor, valor, vencimento e código contábil e insere direto no ERP. Configure regras de aprovação: valores abaixo de R$500 são aprovados automaticamente; acima disso, o gestor recebe um email com um clique de aprovação. O Vic.ai aprende com as correções da equipe ao longo do tempo, melhorando a precisão progressivamente. Equipes relatam processar 5 vezes mais notas com o mesmo número de pessoas.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 6.2 — Vendas e CRM</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">63</span><span class="tool-name">Gong</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Plataforma de revenue intelligence que grava e analisa todas as calls de vendas com IA, identificando padrões de sucesso, objeções frequentes e o que os melhores vendedores fazem diferente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Após uma call perdida, acesse o Gong e veja o momento exato em que o cliente esfriou, qual objeção não foi bem respondida e o quanto o vendedor falou versus ouviu. Use a análise de "Winning Behavior" para identificar o que os melhores vendedores fazem diferente: fazem mais perguntas abertas nos primeiros 10 minutos, pausam antes de responder objeções, mencionam cases de clientes similares. O Gong também detecta automaticamente quando um deal para de progredir, alertando o gestor para intervir antes de perder o negócio.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">64</span><span class="tool-name">Salesforce Einstein</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">IA nativa do Salesforce que pontua probabilidade de fechamento de cada deal, prevê a receita do trimestre e gera rascunhos de emails de follow-up contextualizados.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Toda segunda-feira, abra o painel do Einstein e veja quais deals têm probabilidade acima de 70% de fechar naquela semana. Concentre os esforços nesses negócios. O Einstein alerta quando um deal que estava quente começa a esfriar: menos atividade, emails sem resposta. Esse sinal precoce permite agir antes de perder. Use o "Email Insights" para receber sugestões automáticas do próximo passo para cada oportunidade com base no histórico de comunicação. A previsão de receita do Einstein é mais precisa do que estimativas subjetivas dos vendedores.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">65</span><span class="tool-name">Apollo AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de prospecção B2B com base de mais de 275 milhões de contatos. A IA enriquece dados, segmenta por ICP e gera sequências de outreach personalizadas automaticamente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Configure o ICP: "Diretores de TI em empresas de 100 a 500 funcionários no setor financeiro em São Paulo." O Apollo entrega 300 contatos qualificados com email verificado, telefone e perfil do LinkedIn em 30 minutos. Use o "AI Email Writer" para gerar mensagens de abertura personalizadas com informações reais de cada empresa. Configure sequências automáticas: email de abertura no dia 1, LinkedIn no dia 3, follow-up com case no dia 7. O Apollo rastreia quais contatos abriram o email ou visitaram o site, priorizando quem demonstrou interesse.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">66</span><span class="tool-name">Tome</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Criador de apresentações com IA que integra dados em tempo real, gera narrativas de vendas e produz decks visualmente modernos a partir de um briefing simples.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Antes de uma reunião com um prospect, escreva no Tome: "Apresentação de proposta para empresa de varejo com 50 lojas focada em como nossa solução reduz custos operacionais em 20%." Em 3 minutos você tem um deck personalizado. Use o "Live Data" para inserir métricas que atualizam automaticamente, como taxa de conversão atual ou ROI de clientes existentes, tornando a apresentação sempre atual sem edição manual. Para atualizar decks existentes, peça "Adicione uma seção de cases de sucesso com os 3 últimos clientes que atingiram resultados acima da meta."</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 6.3 — RH e Gestão de Talentos</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">67</span><span class="tool-name">Paradox Olivia</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Chatbot de recrutamento conversacional que responde candidatos 24 horas por dia, aplica triagem inicial, agenda entrevistas e envia lembretes, tudo de forma autônoma.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para uma vaga de operador com 500 candidatos, o Olivia aplica triagem via WhatsApp para todos, filtra os 50 que atendem os critérios e agenda automaticamente as entrevistas. O recrutador só entra em ação com candidatos pré-qualificados. Configure respostas para as 20 perguntas mais frequentes: salário, benefícios, horário, localização. O Olivia responde instantaneamente 24 horas por dia, melhorando a experiência do candidato e liberando o RH para atividades de maior valor. Para vagas com alta rotatividade, o processo inteiro pode ser automatizado do início até a proposta.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">68</span><span class="tool-name">Leena AI</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Assistente de RH baseado em IA que responde perguntas de funcionários sobre benefícios, políticas, férias e folha de pagamento via chat, disponível 24 horas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>O funcionário pergunta no Slack: "Quantos dias de férias ainda tenho disponíveis?" O Leena AI consulta o sistema de RH e responde em segundos. Configure o Leena com todos os documentos de política da empresa: manual do colaborador, políticas de despesas, benefícios. Qualquer pergunta sobre esses documentos é respondida instantaneamente sem o funcionário precisar abrir PDFs. Para onboarding, o Leena guia o novo colaborador pelos primeiros 90 dias com tarefas, lembretes e respostas às dúvidas mais comuns, reduzindo a carga sobre o time de RH.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">69</span><span class="tool-name">Textio</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">IA especializada em linguagem inclusiva para descrições de vagas. Analisa o texto e aponta palavras que tendem a afastar mulheres ou minorias antes mesmo da publicação.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Cole a descrição da vaga no Textio. Ele destaca em vermelho termos como "ninja", "rockstar" e "agressivo" que reduzem candidaturas femininas em até 50%, e sugere substitutos neutros sem perder o sentido. O "Textio Score" mostra em porcentagem o quão inclusiva é a descrição atual e o impacto de cada mudança sugerida. Para RH que precisa justificar iniciativas de diversidade para a diretoria, o Textio gera relatórios mostrando a evolução do score de inclusão das vagas ao longo do tempo, com dados concretos de antes e depois.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">70</span><span class="tool-name">Effy.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de avaliação de desempenho com IA que gera feedbacks estruturados e coerentes a partir de respostas brutas e elimina o viés de recenticidade nas avaliações.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Um gestor preenche a avaliação com notas e comentários brutos: "Maria entrega rápido mas às vezes peca na qualidade." O Effy organiza em feedback profissional e construtivo. O que levava 2 horas por colaborador agora leva 20 minutos. Use o ciclo 360 do Effy para coletar avaliações de pares, liderados e gestores em uma única plataforma com anonimato garantido. O Effy detecta automaticamente inconsistências: se todos avaliaram bem a comunicação mas o gestor avaliou mal, sinaliza isso para revisão antes de finalizar o ciclo.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada para PMEs</strong>HubSpot gratuito para CRM, Apollo gratuito para prospecção e Fathom para análise financeira. Esse conjunto já resolve 80% das necessidades de um negócio em crescimento sem custo inicial. Quando o time de vendas passar de 5 pessoas, vale investir em Gong para inteligência de calls.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch5')">Voltar a Conteúdo<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch7')">Capítulo 7 — Educação<span>Pesquisa e análise de dados</span></button>
+  </div>
+</div>
+
+<!-- CAP 7 EDUCACAO -->
+<div class="chapter" id="ch7">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(0,87,255,0.12)">📚</div>
+    <div><h2>Capítulo 7 — Educação, Pesquisa e Dados</h2><p>IA para aprender mais rápido, pesquisar com profundidade e transformar dados em decisões</p></div>
+  </div>
+
+  <div class="section-label">Seção 7.1 — Pesquisa e Conhecimento</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">71</span><span class="tool-name">Perplexity AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Motor de busca com IA que pesquisa a web em tempo real, sintetiza as informações mais relevantes e entrega respostas com fontes citadas e verificáveis.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Antes de uma reunião sobre um novo mercado, pergunte: "Quais são os 5 maiores players do mercado de telemedicina no Brasil em 2026?" Você recebe um resumo com fontes em 30 segundos, substituindo 1 hora de pesquisa manual. Use o "Focus" para restringir a busca a fontes acadêmicas, notícias recentes ou Reddit. O recurso "Collections" permite organizar pesquisas por projeto: crie uma collection "Concorrentes" e salve todas as pesquisas relacionadas com histórico de conversas e fontes. Para acompanhar tendências, configure alertas diários sobre um tema e receba um resumo das notícias mais relevantes toda manhã.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">72</span><span class="tool-name">Elicit</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Assistente de pesquisa acadêmica que busca em mais de 200 milhões de papers científicos, extrai as conclusões principais e compara resultados entre estudos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para embasar um protocolo clínico, pergunte ao Elicit: "Qual a evidência científica para uso de magnésio no tratamento de enxaqueca?" Ele lista 15 estudos relevantes com metodologia, tamanho da amostra e conclusão de cada um em uma tabela comparativa. Para pesquisadores, use o "Notebook" para extrair dados de múltiplos papers simultaneamente: defina as colunas que quer extrair e o Elicit preenche automaticamente para cada paper da busca. Uma revisão sistemática de semanas vira horas de trabalho.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">73</span><span class="tool-name">Consensus</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Busca em papers científicos e responde com base no consenso da literatura. Mostra em porcentagem quantos estudos apoiam ou contradizem uma afirmação.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Antes de adotar uma prática baseada em um artigo que leu, pergunte ao Consensus: "Sono de menos de 7 horas prejudica performance cognitiva?" Ele mostra que 91% dos estudos confirmam isso, com os 5 papers mais relevantes listados. Para profissionais que precisam embasar decisões com evidências, o Consensus transforma afirmações anedóticas em porcentagens de consenso científico, tornando os argumentos muito mais sólidos em apresentações. Use o filtro "Highly Cited" para priorizar estudos com maior impacto e peer review rigoroso.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">74</span><span class="tool-name">Otio.ai</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Organiza artigos, PDFs, vídeos do YouTube e newsletters em um segundo cérebro pessoal com busca semântica e resumos automáticos por IA.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Toda vez que encontrar um artigo relevante, salve no Otio com um clique pela extensão do Chrome. Quando for escrever um relatório, pesquise em linguagem natural: "O que eu li sobre retenção de clientes em SaaS?" e ele recupera todos os artigos salvos com um resumo de cada um. O Otio lê vídeos do YouTube e gera resumos com os pontos principais, permitindo absorver um vídeo de 1 hora em 5 minutos. Para times, o Otio compartilha espaços de curadoria coletiva onde cada membro salva o que encontra relevante e toda a equipe tem acesso ao conhecimento organizado.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 7.2 — Aprendizado e Desenvolvimento</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">75</span><span class="tool-name">Khanmigo</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Tutor pessoal com IA da Khan Academy que usa o método socrático: faz perguntas guiadas em vez de dar respostas diretas, desenvolvendo raciocínio e autonomia.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Ao errar um exercício de matemática financeira, em vez de ver a resposta, pergunte ao Khanmigo: "Como resolvo esse problema de juros compostos?" Ele faz perguntas que te levam a descobrir o raciocínio por conta própria, fixando muito mais do que copiar a solução. Para aprender programação, peça ao Khanmigo para simular um "Code Review" do seu código: ele aponta o que pode ser melhorado sem dar a resposta direta. Profissionais que voltam a estudar após anos fora da escola usam o Khanmigo para se atualizar em matemática e habilidades técnicas no próprio ritmo, sem julgamentos.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">76</span><span class="tool-name">Coursera Coach</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">IA integrada à plataforma Coursera que analisa seu perfil profissional, sugere trilhas de aprendizado relevantes e responde dúvidas sobre o conteúdo dos cursos.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Descreva para o Coach: "Sou analista de marketing querendo migrar para product management." Ele sugere uma sequência de cursos com carga horária, certificações que mais abrem portas e o caminho mais rápido para a transição. Dentro dos cursos, use o Coach para esclarecer conceitos que não ficaram claros nas videoaulas: ele explica de forma diferente com exemplos do mundo real. Para quem estuda por conta própria, o Coach funciona como um orientador acadêmico pessoal que conhece todo o catálogo e o seu histórico de aprendizado.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">77</span><span class="tool-name">Synthesia</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">Plataforma de criação de vídeos de treinamento com avatares de IA. Cria aulas em vídeo apenas com o roteiro escrito, em mais de 120 idiomas.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Para onboarding de novos funcionários, escreva o roteiro, escolha um avatar e clique em gerar. Em 10 minutos você tem um vídeo profissional de 5 a 10 minutos. Quando uma política muda, edite apenas o texto do roteiro e regenere em minutos, sem regravar. Para multinationals, o mesmo treinamento pode ser gerado em 10 idiomas simultaneamente com o mesmo avatar falando cada língua fluentemente. O custo por vídeo no Synthesia é uma fração de 1 a 5% do custo de uma produção de vídeo tradicional com estúdio e locutores.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">78</span><span class="tool-name">Duolingo Max</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Versão premium do Duolingo com GPT-4 integrado. Explica os erros em detalhe, simula conversas reais com personagens e adapta o nível de dificuldade em tempo real.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Use o "Roleplay" para simular uma reunião de negócios em inglês com um personagem de IA: o Duolingo corrige erros gramaticais e de vocabulário durante a conversa, em vez de só depois. O "Explain My Answer" mostra por que você errou uma questão com uma explicação da regra gramatical em português. 15 minutos diários durante 3 meses produz resultados visíveis, especialmente quando combinado com as "Stories" que apresentam diálogos em contextos reais de negócio, viagem e cultura do país do idioma que você estuda.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Seção 7.3 — Análise de Dados sem Programação</div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">79</span><span class="tool-name">Julius AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Analista de dados com IA que aceita planilhas Excel, arquivos CSV ou conexão com banco de dados e responde perguntas complexas gerando gráficos automaticamente.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba a planilha de vendas do trimestre e pergunte: "Qual vendedor teve melhor taxa de conversão e em quais produtos ele se saiu melhor?" O Julius gera uma tabela comparativa e um gráfico de barras em segundos. Faça perguntas de acompanhamento: "E no mesmo período do ano passado, houve melhora?" Ele consulta os dados novamente e responde na sequência, como uma conversa com um analista. Para gestores não técnicos, o Julius elimina a dependência de analistas de dados para responder perguntas rotineiras, liberando esses profissionais para análises mais estratégicas.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">80</span><span class="tool-name">Obviously AI</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Plataforma de machine learning sem código que treina modelos preditivos a partir de planilhas simples e explica os resultados em linguagem acessível.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba o histórico de clientes com colunas de comportamento e se eles cancelaram ou continuaram. O Obviously AI treina um modelo em minutos e passa a prever a probabilidade de churn de cada novo cliente sem escrever uma linha de Python. Use para prever inadimplência antes de conceder crédito, prever demanda de produtos para otimizar estoque, ou prever quais candidatos têm maior probabilidade de aceitar uma oferta. O "Explainability" mostra quais variáveis mais influenciam a previsão, tornando o modelo transparente para apresentar à diretoria.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">81</span><span class="tool-name">Tableau AI</span><span class="tool-tag tag-pago">Pago</span></div>
+      <p class="tool-desc">A plataforma de BI mais usada no mundo, agora com Einstein Copilot integrado. Permite criar dashboards e fazer perguntas analíticas em linguagem natural.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Conecte o Tableau à base de dados da empresa. Um gestor sem conhecimento técnico digita: "Mostre a evolução de receita por categoria nos últimos 12 meses comparando com o mesmo período anterior." O dashboard é criado automaticamente. Use o "Pulse" para receber insights proativos: o Tableau detecta anomalias nos dados e envia alertas com explicações, como "As vendas da categoria X caíram 23% nesta semana em comparação com a média das últimas 4 semanas." Para reuniões executivas, os dashboards atualizam em tempo real sem alguém precisar preparar manualmente antes de cada reunião.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-header"><span class="tool-num">82</span><span class="tool-name">Polymer</span><span class="tool-tag tag-freemium">Freemium</span></div>
+      <p class="tool-desc">Transforma qualquer planilha em um aplicativo web interativo de análise de dados, com filtros, gráficos e tabelas dinâmicas, sem precisar de Tableau ou Power BI.</p>
+      <div class="tool-use"><strong>Como usar no dia a dia</strong>Suba a planilha de respostas de uma pesquisa de satisfação com 500 linhas. O Polymer cria automaticamente um painel com gráficos por categoria, NPS médio e filtros por período e perfil de respondente. Compartilhe o link com a equipe: todos conseguem explorar os dados e criar suas próprias visões sem abrir o Excel. Para equipes de marketing, use o Polymer para transformar relatórios de campanhas em dashboards interativos que o cliente pode explorar sozinho, em vez de receber uma planilha estática. O plano gratuito já cobre análises de até 1.000 linhas.</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Stack recomendada para quem trabalha com dados e conhecimento</strong>Perplexity para pesquisa rápida no dia a dia, Elicit para pesquisas acadêmicas aprofundadas, Julius AI para análise de planilhas sem código e Otio.ai para organizar tudo que você aprende. Essa combinação cobre o ciclo completo de descoberta, análise e organização do conhecimento profissional.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch6')">Voltar a Negócios<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('ch8')">Capítulo 8 — Roadmap<span>Seu plano de 90 dias</span></button>
+  </div>
+</div>
+
+<!-- CAP 8 ROADMAP -->
+<div class="chapter" id="ch8">
+  <div class="ch-header">
+    <div class="ch-icon" style="background:rgba(0,199,122,0.12)">🗺️</div>
+    <div><h2>Capítulo 8 — Seu Roadmap de 90 Dias</h2><p>Plano de ação concreto para implementar IA no trabalho e se tornar um profissional de alto valor</p></div>
+  </div>
+
+  <div class="phase-header"><span>Fase 1 — Dias 1 a 30: Fundação</span></div>
+  <div class="roadmap">
+    <div class="rm-step"><div class="rm-num">1</div><div class="rm-content"><h4>Escolha 1 assistente principal e use todos os dias</h4><p>Comece com Claude ou ChatGPT. O objetivo desta fase não é conhecer muitas ferramentas, mas criar o hábito de usar IA como primeiro recurso antes de qualquer pesquisa ou tarefa de escrita. Use por 30 dias consecutivos sem pular.</p></div></div>
+    <div class="rm-step"><div class="rm-num">2</div><div class="rm-content"><h4>Identifique a tarefa que mais consome seu tempo</h4><p>Observe sua semana e anote a atividade que você mais repete e que menos gosta de fazer. Pode ser responder emails, montar relatórios, fazer pesquisa ou criar apresentações. Escolha uma única ferramenta deste guia para atacar essa dor específica.</p></div></div>
+    <div class="rm-step"><div class="rm-num">3</div><div class="rm-content"><h4>Meça e documente o antes e o depois</h4><p>Antes de usar a ferramenta, cronometre quanto tempo você leva na tarefa. Depois de 2 semanas usando IA, meça novamente. Essa diferença de tempo, documentada com números reais, é o seu argumento de valor para chefes, clientes e entrevistadores.</p></div></div>
+  </div>
+
+  <div class="phase-header"><span>Fase 2 — Dias 31 a 60: Expansão</span></div>
+  <div class="roadmap">
+    <div class="rm-step"><div class="rm-num">4</div><div class="rm-content"><h4>Monte a stack de ferramentas do seu nicho</h4><p>Identifique qual capítulo deste guia é mais relevante para a sua área. Leia com atenção e adote as 3 ferramentas com maior potencial de impacto imediato no seu trabalho. Profundidade em poucas ferramentas vale mais do que conhecimento superficial em muitas.</p></div></div>
+    <div class="rm-step"><div class="rm-num">5</div><div class="rm-content"><h4>Configure uma automação que funciona sem você</h4><p>Use Zapier ou Make para criar um fluxo que conecta duas ferramentas que você já usa. Um exemplo prático: quando chegar um email com uma palavra-chave específica, a IA resume e cria uma tarefa no Notion automaticamente. Uma automação bem feita economiza horas por semana para sempre.</p></div></div>
+    <div class="rm-step"><div class="rm-num">6</div><div class="rm-content"><h4>Publique sobre o que está aprendendo no LinkedIn</h4><p>Compartilhe um caso real de como a IA resolveu um problema no seu trabalho. Não precisa ser um artigo longo: um post de 5 linhas com um resultado concreto já gera conexões e autoridade. Profissionais que comunicam o que sabem sobre IA são mais lembrados em processos seletivos.</p></div></div>
+  </div>
+
+  <div class="phase-header"><span>Fase 3 — Dias 61 a 90: Posicionamento</span></div>
+  <div class="roadmap">
+    <div class="rm-step"><div class="rm-num">7</div><div class="rm-content"><h4>Crie um portfólio com 3 casos de uso reais</h4><p>Documente 3 situações em que a IA gerou resultado mensurável para você. Formato simples: o problema, a ferramenta usada, o processo e o resultado em números. Esse portfólio vale mais em uma entrevista do que qualquer certificado genérico de IA.</p></div></div>
+    <div class="rm-step"><div class="rm-num">8</div><div class="rm-content"><h4>Posicione-se como especialista em IA dentro do seu nicho</h4><p>O mercado não precisa de mais um generalista de IA. Precisa de um especialista em marketing que usa IA, ou um contador que usa IA, ou um arquiteto que usa IA. A combinação da sua expertise técnica com domínio de IA é o perfil mais escasso e mais bem pago em 2026.</p></div></div>
+    <div class="rm-step"><div class="rm-num">9</div><div class="rm-content"><h4>Monetize o que você aprendeu</h4><p>Você já tem as ferramentas e os casos de uso. Agora empacote: um serviço freelance usando as ferramentas do guia, uma consultoria para empresas da sua área, um curso ensinando o que você domina, ou um produto digital. O mercado paga muito bem por quem resolve problemas reais com IA.</p></div></div>
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">Ferramentas Bônus — 83 a 100</div>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">83</span><span class="tool-name">Poe</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Acessa Claude, GPT-4, Gemini e dezenas de outros modelos em uma única interface.</p><div class="tool-use"><strong>Como usar</strong>Faça a mesma pergunta para 3 modelos diferentes e compare as respostas antes de decidir qual usar para cada tipo de tarefa. Crie um bot personalizado com um system prompt específico para o seu trabalho e reutilize em todas as sessões sem precisar reescrever as instruções do zero. O Poe é ideal para quem quer acessar modelos premium sem pagar múltiplas assinaturas separadas.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">84</span><span class="tool-name">Humata AI</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Chat com PDFs. Faça perguntas sobre contratos, relatórios e documentos técnicos longos sem ler linha por linha.</p><div class="tool-use"><strong>Como usar</strong>Suba um edital de licitação de 80 páginas e pergunte: "Quais são os critérios de desclassificação e quais documentos são obrigatórios?" Receba a resposta em segundos com referência à página exata. Use para comparar duas versões de um mesmo contrato: "O que mudou entre a versão 1 e a versão 2 deste contrato?" O Humata destaca as diferenças automaticamente sem você precisar ler os dois documentos linha a linha.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">85</span><span class="tool-name">Beautiful.ai</span><span class="tool-tag tag-pago">Pago</span></div><p class="tool-desc">Apresentações com IA que ajustam o layout automaticamente conforme você adiciona conteúdo. Nunca mais perde tempo alinhando caixas de texto.</p><div class="tool-use"><strong>Como usar</strong>Adicione um novo bullet em um slide e o Beautiful.ai redistribui automaticamente o espaço para manter o equilíbrio visual. Use os "Smart Slides" que sugerem o layout ideal para cada tipo de conteúdo: comparação, processo, dados ou timeline. Exporte diretamente para PowerPoint para apresentar offline ou compartilhe o link para apresentações online com animações fluídas.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">86</span><span class="tool-name">Stable Diffusion</span><span class="tool-tag tag-free">Grátis</span></div><p class="tool-desc">Modelo de geração de imagens open-source que roda localmente no seu computador, sem custo por imagem e sem enviar dados para servidores externos.</p><div class="tool-use"><strong>Como usar</strong>Instale o Automatic1111 e gere imagens ilimitadas sem pagar por crédito. Baixe modelos especializados da comunidade Civitai para estilos específicos: anime, fotorrealismo ou concept art industrial. Ideal para criadores que precisam de grande volume de imagens sem orçamento para Midjourney. Use o "ControlNet" para controlar a pose de personagens e a composição de cenas com precisão, algo que ferramentas online pagas não oferecem.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">87</span><span class="tool-name">Gamma App</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Cria apresentações, documentos e páginas web com IA a partir de um prompt simples. Design moderno com animações e suporte a mídia embutida.</p><div class="tool-use"><strong>Como usar</strong>Escreva o tema e o número de slides desejado. Em 60 segundos você tem um deck completo com conteúdo e design profissional. Use o "Edit with AI" para pedir mudanças em linguagem natural: "Adicione uma seção de cases de sucesso depois do slide 3" ou "Deixe o tom mais informal e direto." Compartilhe o link e o destinatário acessa no navegador sem precisar ter o PowerPoint instalado.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">88</span><span class="tool-name">Typeface</span><span class="tool-tag tag-pago">Pago</span></div><p class="tool-desc">Plataforma enterprise de geração de conteúdo que aprende o Brand Voice, visual e guidelines da empresa para manter consistência em toda comunicação.</p><div class="tool-use"><strong>Como usar</strong>Para grandes empresas com múltiplas equipes, o Typeface importa o guia de marca e garante que todos os textos gerados respeitem tom, vocabulário proibido e mensagens aprovadas pela comunicação corporativa. Um redator júnior produz conteúdo no mesmo padrão de um sênior porque o Typeface aplica os filtros de marca automaticamente antes de entregar o resultado.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">89</span><span class="tool-name">Notion Calendar AI</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Calendário inteligente que integra com o Notion, mostrando as tarefas e projetos relacionados a cada reunião agendada no dia.</p><div class="tool-use"><strong>Como usar</strong>Antes de uma reunião de kickoff de projeto, veja no Notion Calendar todos os documentos e tarefas relacionadas a esse projeto. Entre sempre preparado sem precisar buscar arquivos. Configure blocos de foco que não aparecem como disponíveis para colegas agendarem reuniões, protegendo automaticamente seus horários de trabalho profundo sem precisar recusar manualmente.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">90</span><span class="tool-name">Whimsical AI</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Gera fluxogramas, mapas mentais e wireframes de interface a partir de uma descrição textual. Perfeito para reuniões de alinhamento visual.</p><div class="tool-use"><strong>Como usar</strong>Descreva o processo que quer mapear e em 20 segundos o Whimsical entrega um fluxograma pronto para ajustar ao vivo na reunião com o time. Para PMs, use o "Wireframe AI" para gerar o layout de uma tela nova a partir de uma descrição: "Tela de checkout com resumo do pedido, campo de cupom e botão de finalizar." O time de design recebe um ponto de partida concreto em vez de partir do zero.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">91</span><span class="tool-name">Perplexity Pages</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Cria artigos e relatórios aprofundados com fontes verificadas da web, organizados automaticamente com seções, dados e referências.</p><div class="tool-use"><strong>Como usar</strong>Peça um relatório sobre um setor antes de uma reunião com investidores. Em 2 minutos você tem um documento com 5 a 8 seções embasadas em fontes atuais com referências clicáveis. Compartilhe o link diretamente: o destinatário acessa uma página web formatada e organizada, muito mais profissional do que um email com bullet points. Use para criar relatórios de benchmarking de mercado que você compartilha com clientes como entregável de consultoria.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">92</span><span class="tool-name">Magical</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Extensão Chrome que automatiza o preenchimento de formulários repetitivos e envia mensagens personalizadas em escala com variáveis dinâmicas.</p><div class="tool-use"><strong>Como usar</strong>Para recrutadores que atualizam dados de candidatos no ATS a partir de perfis do LinkedIn, o Magical preenche os campos automaticamente com um atalho de teclado, economizando 3 a 5 segundos por campo, o que representa horas por semana. Crie templates de mensagem com variáveis como /nome e /empresa que o Magical preenche automaticamente ao digitar, eliminando o copiar e colar manual em sequências de outreach de prospecção.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">93</span><span class="tool-name">Luma Dream Machine</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Gera vídeos cinematográficos a partir de imagens estáticas e prompts de texto com movimentos de câmera realistas.</p><div class="tool-use"><strong>Como usar</strong>Tire uma foto do produto com o celular, suba ao Luma e peça um movimento suave de câmera orbitando o produto sobre fundo escuro com iluminação dramática. Em 3 minutos você tem um vídeo cinematográfico para stories e anúncios que compete com produções de estúdio. Use o "Image to Video" para animar fotos de catálogo do e-commerce, transformando imagens estáticas em vídeos dinâmicos que aumentam a taxa de clique nos anúncios.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">94</span><span class="tool-name">Cleanvoice</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Remove automaticamente vícios de linguagem, cliques de língua, respirações audíveis e silêncios longos de gravações de áudio e vídeo.</p><div class="tool-use"><strong>Como usar</strong>Grave o podcast sem se preocupar com qualidade perfeita da fala. Suba o arquivo ao Cleanvoice, ative todas as opções de limpeza e em minutos receba um áudio profissional. Para podcasters que gravam remotamente com múltiplos participantes, o Cleanvoice processa cada faixa separadamente, removendo ruídos específicos de cada microfone sem afetar o áudio dos outros. Economiza de 2 a 3 horas de edição manual por episódio.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">95</span><span class="tool-name">Pika Labs</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Gera vídeos curtos de alta qualidade com efeitos cinematográficos a partir de imagens estáticas e descrições textuais.</p><div class="tool-use"><strong>Como usar</strong>Para um post de produto no Instagram, anime a foto com um efeito de partículas douradas ou chuva suave ao redor do produto. Em 2 minutos você tem um vídeo que se destaca no feed sem equipe de produção. Use o "Modify Region" para aplicar efeitos apenas em partes específicas da imagem: anime somente o fundo enquanto o produto permanece estático e nítido, criando o contraste visual que mais chama atenção nos feeds de redes sociais.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">96</span><span class="tool-name">Taskade AI</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Gerenciador de projetos com agentes de IA autônomos. Cada projeto pode ter agentes especializados em pesquisa, redação e análise trabalhando simultaneamente.</p><div class="tool-use"><strong>Como usar</strong>Para um projeto de lançamento, configure um agente para pesquisar concorrentes, outro para redigir textos de marketing e outro para analisar o feedback dos primeiros clientes. Os agentes trabalham em paralelo e os resultados ficam organizados no mesmo workspace. Para times remotos, o Taskade centraliza tarefas, documentos, chat e IA em um único lugar, eliminando a necessidade de alternar entre múltiplos aplicativos ao longo do dia.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">97</span><span class="tool-name">Laxis</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">IA especializada em reuniões de vendas. Transcreve, identifica objeções, gera notas para o CRM e escreve o email de follow-up automaticamente ao final de cada call.</p><div class="tool-use"><strong>Como usar</strong>Ative o Laxis antes de toda reunião de vendas. Ao terminar a call, clique em "Generate Follow-up" e receba um email personalizado resumindo o que foi discutido e os próximos passos combinados. Envie em menos de 1 minuto enquanto a conversa ainda está fresca para o cliente. Integrado ao HubSpot, as notas da reunião são adicionadas automaticamente ao registro do contato no CRM sem o vendedor precisar digitar nada, mantendo o pipeline sempre atualizado.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">98</span><span class="tool-name">Flair AI</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Gera fotos profissionais de produto em cenários elaborados com IA. Substitui sessões fotográficas caras para e-commerce e redes sociais.</p><div class="tool-use"><strong>Como usar</strong>Tire uma foto simples do produto com fundo branco. Suba ao Flair e escolha entre dezenas de cenários prontos: "café parisiense ao amanhecer", "bancada de cozinha minimalista japonesa" ou "fundo de escritório moderno desfocado." Em 30 segundos você tem uma foto de nível editorial por centavos. Para lojas com muitos SKUs, use o processamento em lote para gerar fotos profissionais de dezenas de produtos de uma vez, sem precisar de nova sessão fotográfica para cada lançamento.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">99</span><span class="tool-name">Mem.ai</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Segundo cérebro com IA que organiza notas automaticamente sem pastas ou tags, e conecta informações relacionadas de forma inteligente ao longo do tempo.</p><div class="tool-use"><strong>Como usar</strong>Anote tudo no Mem sem se preocupar em organizar em pastas ou categorias. Quando precisar, pesquise em linguagem natural: "O que eu anotei sobre precificação de SaaS?" O Mem recupera todas as notas relacionadas mesmo que você nunca tenha usado essa palavra exata. O diferencial é que o Mem conecta notas relacionadas automaticamente, mostrando que uma ideia de 3 meses atrás está ligada ao problema que você está resolvendo hoje, criando conexões que a memória humana sozinha não faria.</div></div>
+    <div class="tool-card"><div class="tool-header"><span class="tool-num">100</span><span class="tool-name">You.com</span><span class="tool-tag tag-freemium">Freemium</span></div><p class="tool-desc">Mecanismo de busca com IA que combina pesquisa em tempo real com múltiplos modelos de linguagem e interface personalizável por tipo de tarefa.</p><div class="tool-use"><strong>Como usar</strong>Configure o You.com como buscador padrão do navegador. Para pesquisas simples funciona como Google. Para perguntas complexas, ative o modo "Research" e ele sintetiza múltiplas fontes com citações. Use os "Apps" integrados: existe um modo específico para código, outro para imagens, outro para notícias recentes e outro para análise de dados. Um único ponto de acesso que substitui múltiplas abas de pesquisa e múltiplas ferramentas de IA dependendo do que você precisa em cada momento.</div></div>
+  </div>
+
+  <div class="tip-box"><strong>A mentalidade certa para 2026</strong>Não se trata de usar 100 ferramentas. Trata-se de dominar as certas para o seu contexto. O profissional mais valioso em 2026 não é o que sabe mais sobre IA, mas o que consegue resolver problemas reais usando IA de forma consistente. Comece com uma ferramenta. Gere um resultado concreto. Compartilhe esse resultado. Repita. O mercado está faminto por pessoas que fazem isso bem.</div>
+
+  <div class="footer-nav">
+    <button class="fn-btn" onclick="showChapter('ch7')">Voltar a Educação e Dados<span>Capítulo anterior</span></button>
+    <button class="fn-btn next" onclick="showChapter('intro')">Voltar ao Início<span>Começo do guia</span></button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showChapter(id) {
+  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map = {intro:0,ch1:1,ch2:2,ch3:3,ch4:4,ch5:5,ch6:6,ch7:7,ch8:8};
+  if (map[id] !== undefined) document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
